@@ -344,7 +344,7 @@ export default function BouquetMaker() {
         >
           <div className="relative w-full h-[320px] flex justify-center items-end bottom-10 touch-none">
             {totalCount === 0 && (
-              <span className="absolute top-1/4 text-sm text-[#D1CDD8]/70 italic z-0 animate-pulse text-center w-full">Drop flowers <br/>here...</span>
+              <span className="absolute top-1/4 text-sm text-[#D1CDD8]/70 italic z-0 animate-pulse text-center w-full">drop flowers <br/>here...</span>
             )}
 
             {/* The Flowers Fan */}
