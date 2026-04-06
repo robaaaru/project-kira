@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import BouquetMaker from "@/components/BouquetMaker";
 import RunningVegetables from "@/components/RunningVegetables";
 import { collection, addDoc, getDocs, query, orderBy, serverTimestamp } from "firebase/firestore";
 import { db } from "@/lib/firebase";
@@ -155,13 +156,18 @@ export default function Home() {
               bg="bg-gradient-to-br from-[#e2f0fb] to-[#d4e8f8]" 
               onClick={() => setActiveTab("Help")} 
             />
+            <NavCard 
+              title="build your bouquet 💐" 
+              bg="bg-gradient-to-br from-[#FDFAF6] to-[#F0E6F7]" 
+              onClick={() => setActiveTab("Bouquet")} 
+            />
             <div className="col-span-2">
               <button
                 onClick={() => setActiveTab("Video")}
                 className="w-full bg-gradient-to-br from-[#FFB3C1]/40 to-[#E8D5F5]/40 p-6 rounded-[24px] shadow-md hover:shadow-lg transition-all active:scale-95 flex flex-col items-center justify-center min-h-[100px] border border-white/20"
               >
                 <span className="text-sm font-bold text-[#4a4a4a]/90 text-center">some veggies, perhaps?</span>
-                <span className="text-xs text-[#4a4a4a]/60 font-medium mt-1">you'll love it</span>
+                <span className="text-xs text-[#4a4a4a]/60 font-medium mt-1">you&apos;ll love it</span>
               </button>
             </div>
           </div>
@@ -240,7 +246,7 @@ export default function Home() {
             {isReleasing && (
               <div className="absolute inset-0 flex items-center justify-center">
                 <p className="text-[#6bb088] font-bold text-lg animate-fade-in delay-200">
-                  you're heard, kira
+                  you&apos;re heard, kira
                 </p>
               </div>
             )}
@@ -301,6 +307,13 @@ export default function Home() {
           <p className="text-xs text-center text-gray-400 mt-auto pt-10">
            you can always rely on me, one text/phone call away
           </p>
+        </div>
+      )}
+
+      {/* --- BOUQUET MAKER --- */}
+      {activeTab === "Bouquet" && (
+        <div className="flex-1 flex flex-col mt-[-1.5rem]">
+          <BouquetMaker />
         </div>
       )}
 
