@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lavender: #E8D5F5;
+  --color-sage: #C8DFC8;
+  --color-peach: #FFE4D6;
+  --color-cream: #FDFAF6;
+  --color-text-soft: #4a4a4a;
+  
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-text-soft); 
+    min-height: 100vh;
+  }
+}
+
+/* Animations */
+@keyframes breathe {
+  0% { transform: scale(1); } /* Start inhale */
+  28.57% { transform: scale(1.8); } /* End inhale (4s/14s) */
+  57.14% { transform: scale(1.8); } /* End hold (4s/14s + 4s/14s) */
+  100% { transform: scale(1); } /* End exhale (6s/14s) */
+}
+
+.animate-breathe {
+  animation: breathe 14s infinite ease-in-out;
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.animate-fade-out {
+  animation: fade-out 2s forwards;
+}
+
+/* Hide scrollbar */
+::-webkit-scrollbar {
+  display: none;
+}
+* {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out;
+}
