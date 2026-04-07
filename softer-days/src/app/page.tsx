@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import BouquetMaker from "@/components/BouquetMaker";
 import RunningVegetables from "@/components/RunningVegetables";
+import ConstellationMaker from "@/components/ConstellationMaker";
 import { collection, addDoc, getDocs, query, orderBy, serverTimestamp } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 
@@ -157,9 +158,15 @@ export default function Home() {
               onClick={() => setActiveTab("Help")} 
             />
             <NavCard 
-              title="build your bouquet 💐" 
+              title="build your bouquet" 
               bg="bg-gradient-to-br from-[#FDFAF6] to-[#F0E6F7]" 
               onClick={() => setActiveTab("Bouquet")} 
+            />
+            <NavCard 
+              title="your night sky" 
+              bg="bg-gradient-to-br from-[#1a1a2e] to-[#2a2a4b]"
+              textColor="text-white"
+              onClick={() => setActiveTab("Constellation")} 
             />
             <div className="col-span-2">
               <button
@@ -317,6 +324,11 @@ export default function Home() {
         </div>
       )}
 
+      {/* --- CONSTELLATION MAKER --- */}
+      {activeTab === "Constellation" && (
+        <ConstellationMaker onBack={() => setActiveTab("Home")} />
+      )}
+
       {/* --- VIDEO SECTION --- */}
       {activeTab === "Video" && (
         <div className="flex-1 flex flex-col">
@@ -377,14 +389,14 @@ export default function Home() {
 }
 
 // Reusable UI Components
-function NavCard({ title, subtitle, bg, onClick }: { title: string, subtitle?: string, bg: string, onClick: () => void }) {
+function NavCard({ title, subtitle, bg, textColor = "text-[#4a4a4a]", onClick }: { title: string, subtitle?: string, bg: string, textColor?: string, onClick: () => void }) {
   return (
     <button 
       onClick={onClick}
       className={`${bg} p-5 rounded-[24px] shadow-md hover:shadow-lg transition-all active:scale-95 flex flex-col items-center justify-center min-h-[120px] border border-white/20`}
     >
-      <span className="text-sm font-bold text-[#4a4a4a]/90 text-center leading-relaxed mb-1 px-1">{title}</span>
-      {subtitle && <span className="text-xs text-[#4a4a4a]/60 font-medium">{subtitle}</span>}
+      <span className={`text-sm font-bold ${textColor} opacity-90 text-center leading-relaxed mb-1 px-1`}>{title}</span>
+      {subtitle && <span className={`text-xs ${textColor} opacity-60 font-medium`}>{subtitle}</span>}
     </button>
   );
 }
