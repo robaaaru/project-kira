@@ -110,7 +110,7 @@ export default function ConstellationMaker({ onBack }: { onBack?: () => void }) 
     const joinedMessages = messages.join(", ").replace(/,([^,]*)$/, ' and $1');
 
     return (
-      <div className="fixed inset-0 z-50 bg-[#1a1a2e] text-white flex flex-col items-center justify-center p-6 animate-fade-in sm:left-1/2 sm:-translate-x-1/2 sm:max-w-[430px] sm:w-full sm:shadow-2xl overflow-y-auto">
+      <div className="fixed inset-0 z-50 bg-[#1a1a2e] text-white flex flex-col items-center justify-center p-6 animate-fade-in sm:left-1/2 sm:-translate-x-1/2 sm:max-w-[430px] sm:w-full sm:shadow-2xl overflow-y-auto min-h-[100dvh]">
         <h2 className="text-3xl font-bold mb-8 text-center bg-gradient-to-r from-[#E8D5F5] to-[#FFE4D6] text-transparent bg-clip-text">
           {constellationName}
         </h2>
@@ -153,7 +153,7 @@ export default function ConstellationMaker({ onBack }: { onBack?: () => void }) 
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#1a1a2e] text-white overflow-y-auto w-full sm:left-1/2 sm:-translate-x-1/2 sm:max-w-[430px] sm:w-full sm:shadow-2xl">
+    <div className="fixed inset-0 z-50 bg-[#1a1a2e] text-white overflow-y-auto w-full sm:left-1/2 sm:-translate-x-1/2 sm:max-w-[430px] sm:w-full sm:shadow-2xl min-h-[100dvh]">
       <div className="flex flex-col h-full min-h-[100dvh] p-6 animate-fade-in">
         {onBack && (
           <button 
