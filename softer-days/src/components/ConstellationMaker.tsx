@@ -172,7 +172,7 @@ export default function ConstellationMaker({ onBack }: { onBack?: () => void }) 
         {/* Canvas Area */}
         <div 
           ref={containerRef}
-          className="relative w-full aspect-square bg-[#12122a] rounded-[32px] mb-6 shadow-inner border border-white/5 overflow-hidden touch-none"
+          className="relative w-full flex-1 min-h-[50vh] bg-[#12122a] rounded-[32px] mb-6 shadow-inner border border-white/5 overflow-hidden touch-none shrink-0"
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerLeave={handlePointerUp}
